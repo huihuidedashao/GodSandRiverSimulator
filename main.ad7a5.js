@@ -79,6 +79,9 @@ window.boot = function () {
                         console.log('Success to load scene: ' + launchScene);
                     }
                 }
+                else {
+                    console.error('Failed to load scene: ' + launchScene, err);
+                }
             }
         );
 
@@ -108,7 +111,12 @@ window.boot = function () {
         count++;
         if (count === bundleRoot.length + 1) {
             cc.assetManager.loadBundle(MAIN, function (err) {
-                if (!err) cc.game.run(option, onStart);
+                if (!err) {
+                    cc.game.run(option, onStart);
+                }
+                else {
+                    console.error('Failed to load main bundle:', err);
+                }
             });
         }
     }
