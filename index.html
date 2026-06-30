@@ -54,12 +54,12 @@
 
 <script type="text/javascript">
 (function () {
-    // open web debugger console
-    if (typeof VConsole !== 'undefined') {
+    var debug = window._CCSettings.debug;
+
+    // Only open web debugger console in debug mode
+    if (debug && typeof VConsole !== 'undefined') {
         window.vConsole = new VConsole();
     }
-
-    var debug = window._CCSettings.debug;
     var splash = document.getElementById('splash');
     splash.style.display = 'block';
 
